@@ -1,0 +1,17 @@
+,value
+xgb_baseline_best_round,18.0
+xgb_baseline_min_val_logloss,0.5195
+xgb_baseline_val_logloss_at_300,0.8234
+xgb_baseline_train_logloss_at_300,0.0267
+xgb_tuned_best_round,335.0
+xgb_tuned_min_val_logloss,0.4976
+xgb_tuned_n_estimators,367.0
+xgb_tuned_val_logloss_at_n_estimators,0.4988
+xgb_tuned_train_logloss_at_n_estimators,0.4164
+xgb_tuned_val_logloss_at_1000,0.527
+rf_tuned_oob_logloss_100,0.5093
+rf_tuned_oob_logloss_300,0.5086
+rf_tuned_oob_logloss_1000,0.5061
+rf_tuned_oob_error_300,0.2541
+rf_baseline_oob_logloss_300,0.5148
+rf_baseline_oob_error_300,0.2394

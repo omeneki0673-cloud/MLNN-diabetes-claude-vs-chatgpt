@@ -1,0 +1,24 @@
+,n_rows
+(complete),300
+Skin thickness + Insulin,168
+Insulin,157
+Diastolic BP + Skin thickness + Insulin,30
+Glucose,19
+Pregnancies,19
+Diastolic BP,9
+Diastolic BP + Insulin,9
+Diastolic BP + Skin thickness + Insulin + BMI,8
+BMI,8
+Skin thickness + Insulin + BMI,7
+Glucose + Skin thickness + Insulin,7
+Insulin + BMI,6
+Glucose + Insulin,6
+Pregnancies + Insulin,3
+Pregnancies + Skin thickness + Insulin,2
+Glucose + Diastolic BP + Insulin,2
+Glucose + Diastolic BP + Skin thickness + Insulin,2
+Glucose + Diastolic BP,2
+Glucose + Skin thickness + Insulin + BMI,1
+Skin thickness + Insulin + Age,1
+Age,1
+Pregnancies + Diastolic BP + Skin thickness + Insulin,1

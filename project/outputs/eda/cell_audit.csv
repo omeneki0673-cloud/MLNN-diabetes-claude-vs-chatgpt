@@ -1,0 +1,10 @@
+column,"Format repaired, value kept","Disguised missing (0, -999, impossible) -> imputed",Blank or missing token -> imputed,valid as given
+pregnancies,41,0,25,702
+glucose,65,5,34,664
+blood_pressure,64,42,21,641
+skin_thickness,0,227,0,541
+insulin,0,363,47,358
+bmi,84,10,20,654
+diabetes_pedigree,116,0,0,652
+age,0,2,0,766
+outcome,217,0,0,551

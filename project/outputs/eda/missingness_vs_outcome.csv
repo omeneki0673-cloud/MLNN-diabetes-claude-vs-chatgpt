@@ -1,0 +1,9 @@
+feature,n_missing,pct_missing,pos_rate_when_missing,pos_rate_when_observed,chi2_p_missing_vs_outcome
+pregnancies,25,3.2552,0.4,0.3472,0.7406
+glucose,39,5.0781,0.359,0.3484,1.0
+blood_pressure,63,8.2031,0.3651,0.3475,0.8869
+skin_thickness,227,29.5573,0.3877,0.3327,0.1692
+insulin,410,53.3854,0.3659,0.3296,0.3294
+bmi,30,3.9062,0.4,0.3469,0.687
+diabetes_pedigree,0,0.0,,,
+age,2,0.2604,0.5,0.3486,1.0

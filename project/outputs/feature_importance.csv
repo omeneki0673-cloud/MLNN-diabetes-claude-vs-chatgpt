@@ -1,0 +1,16 @@
+,0
+age_missing,0.0
+pregnancies_missing,0.0004
+bmi_missing,0.0005
+blood_pressure_missing,0.0009
+glucose_missing,0.0011
+skin_thickness_missing,0.0063
+insulin_missing,0.0081
+blood_pressure,0.0523
+pregnancies,0.0556
+diabetes_pedigree,0.0711
+skin_thickness,0.0833
+age,0.0966
+bmi,0.1354
+insulin,0.2332
+glucose,0.2553

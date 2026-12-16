@@ -1,0 +1,9 @@
+,impurity,perm_mean,perm_sd,impurity_rank,perm_rank
+glucose,0.2553,0.1219,0.0355,1,1
+age,0.0966,0.035,0.0223,4,2
+bmi,0.1354,0.0243,0.0232,3,3
+insulin,0.2332,0.0147,0.0217,2,4
+diabetes_pedigree,0.0711,0.0125,0.0125,6,5
+skin_thickness,0.0833,0.0069,0.0176,5,6
+pregnancies,0.0556,0.0042,0.0106,7,7
+blood_pressure,0.0523,-0.0011,0.0072,8,8

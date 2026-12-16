@@ -1,0 +1,5 @@
+,class_weight,max_depth,max_features,min_samples_leaf,min_samples_split,n_estimators,colsample_bytree,gamma,learning_rate,min_child_weight,reg_lambda,scale_pos_weight,subsample
+Random Forest | 80/20,balanced,10,log2,8,13,300,,,,,,,
+XGBoost | 80/20,,2.0,,,,367.0,0.537,1.7923,0.0148,8.0,0.459,1.87,0.7244
+Random Forest | 70/30,balanced,14,log2,10,5,300,,,,,,,
+XGBoost | 70/30,,6.0,,,,202.0,0.6873,4.7536,0.1206,5.0,0.7792,1.87,0.6232

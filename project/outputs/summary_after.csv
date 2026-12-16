@@ -1,0 +1,10 @@
+column,dtype,n_missing,n_non_numeric_text,n_zeros,n_unique,min,median,max
+pregnancies,float64,25,0,108,17,0.0,3.0,17.0
+glucose,float64,39,0,0,134,44.0,117.0,199.0
+blood_pressure,float64,63,0,0,46,24.0,72.0,122.0
+skin_thickness,float64,227,0,0,50,7.0,29.0,99.0
+insulin,float64,410,0,0,175,14.0,126.0,846.0
+bmi,float64,30,0,0,245,18.2,32.25,67.1
+diabetes_pedigree,float64,0,0,0,517,0.078,0.3725,2.42
+age,float64,2,0,0,52,21.0,29.0,81.0
+outcome,int64,0,0,500,2,0.0,0.0,1.0

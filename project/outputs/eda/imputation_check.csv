@@ -1,0 +1,5 @@
+feature,n_imputed,observed_median,imputed_median,observed_sd,imputed_sd
+insulin,410,126.0,139.97,120.44,67.5
+skin_thickness,227,29.0,27.82,10.48,6.7
+blood_pressure,63,72.0,71.81,12.4,5.83
+glucose,39,117.0,121.21,30.4,22.48

@@ -1,0 +1,9 @@
+# Tested with Python 3.13
+numpy>=1.26
+pandas>=2.1
+openpyxl>=3.1        # pandas needs this to read .xlsx
+scipy>=1.11          # distributions for RandomizedSearchCV
+scikit-learn>=1.4    # IterativeImputer, RandomForest, CV, metrics
+xgboost>=2.0
+matplotlib>=3.8
+seaborn>=0.13

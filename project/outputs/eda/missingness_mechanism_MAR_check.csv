@@ -1,0 +1,14 @@
+missing_column,compared_feature,median_when_missing,median_when_observed,mannwhitney_p
+insulin,pregnancies,4.0,2.0,0.0
+insulin,glucose,115.0,120.0,0.3352
+insulin,blood_pressure,74.0,70.0,0.0014
+insulin,skin_thickness,30.0,29.0,0.7156
+insulin,bmi,31.6,33.1,0.0137
+insulin,diabetes_pedigree,0.31,0.4545,0.0
+insulin,age,32.0,27.0,0.0
+skin_thickness,pregnancies,4.0,2.0,0.0
+skin_thickness,glucose,122.0,114.0,0.0273
+skin_thickness,blood_pressure,74.0,70.0,0.0026
+skin_thickness,bmi,30.8,32.8,0.002
+skin_thickness,diabetes_pedigree,0.282,0.417,0.0
+skin_thickness,age,34.0,28.0,0.0

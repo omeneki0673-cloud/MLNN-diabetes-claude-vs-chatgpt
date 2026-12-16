@@ -1,0 +1,9 @@
+,value
+rows,768.0
+complete_cases,300.0
+rows_with_any_missing,468.0
+missing_cells,796.0
+total_feature_cells,6144.0
+skin_missing_but_insulin_observed,0.0
+phi_insulin_skin_missing,0.605290532427312
+complete_case_positive_rate,0.32666666666666666

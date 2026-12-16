@@ -1,0 +1,128 @@
+=== 1. LOAD & CLEAN ===
+RAW shape: (776, 9)
+           column  dtype  n_missing  n_non_numeric_text  n_zeros  n_unique      min  median    max
+      pregnancies object          0                  68      103        31    0.000   3.000  17.00
+          glucose object         15                  85        5       181    0.000 117.000 199.00
+   blood_pressure object         17                  71       31        75 -999.000  70.000 122.00
+   skin_thickness  int64          0                   0      230        51    0.000  23.000  99.00
+          insulin object         47                  16      353       177    0.000  18.000 846.00
+              bmi object          0                 106        9       307    0.000  32.000  67.10
+diabetes_pedigree object          0                 119        0       563    0.078   0.365   2.42
+              age  int64          0                   0        0        54  -25.000  29.000 500.00
+          outcome object          0                 220      361        12    0.000   0.000   1.00
+
+Cleaning log (cells repaired or flagged):
+           column                                        issue  n_cells
+      pregnancies                                  text_number       43
+      pregnancies                                missing_token       25
+          glucose                                unit_stripped       66
+          glucose                                missing_token       19
+          glucose                                        blank       15
+   blood_pressure                                unit_stripped       67
+   blood_pressure                                        blank       17
+   blood_pressure                                  text_number        9
+   blood_pressure                                missing_token        4
+          insulin                                        blank       47
+          insulin                                  word_number       16
+              bmi                                unit_stripped       58
+              bmi                                decimal_comma       27
+              bmi                                missing_token       21
+diabetes_pedigree                                decimal_comma       82
+diabetes_pedigree                                  text_number       37
+          outcome                     label_text_mapped_to_0_1      220
+            (all)                 exact_duplicate_rows_removed        8
+          glucose                          zero_set_to_missing        5
+   blood_pressure                          zero_set_to_missing       33
+   skin_thickness                          zero_set_to_missing      227
+          insulin                          zero_set_to_missing      363
+              bmi                          zero_set_to_missing       10
+   blood_pressure negative_sentinel_(e.g._-999)_set_to_missing        9
+              age         out_of_range_[18,120]_set_to_missing        2
+
+CLEAN shape: (768, 9)
+           column   dtype  n_missing  n_non_numeric_text  n_zeros  n_unique    min   median    max
+      pregnancies float64         25                   0      108        17  0.000   3.0000  17.00
+          glucose float64         39                   0        0       134 44.000 117.0000 199.00
+   blood_pressure float64         63                   0        0        46 24.000  72.0000 122.00
+   skin_thickness float64        227                   0        0        50  7.000  29.0000  99.00
+          insulin float64        410                   0        0       175 14.000 126.0000 846.00
+              bmi float64         30                   0        0       245 18.200  32.2500  67.10
+diabetes_pedigree float64          0                   0        0       517  0.078   0.3725   2.42
+              age float64          2                   0        0        52 21.000  29.0000  81.00
+          outcome   int64          0                   0      500         2  0.000   0.0000   1.00
+Missing values after MICE (reference file): 0
+
+=== 2. EDA ===
+  saved figures/01_class_balance.png
+Class balance: Negative 500 (65.1%), Positive 268 (34.9%)
+  saved figures/02_missing_values.png
+  saved figures/03_feature_distributions.png
+  saved figures/04_feature_boxplots_by_outcome.png
+  saved figures/05_correlation_heatmap.png
+Correlation with outcome:
+glucose              0.503
+bmi                  0.316
+insulin              0.307
+skin_thickness       0.259
+age                  0.240
+pregnancies          0.213
+blood_pressure       0.177
+diabetes_pedigree    0.174
+outcome            median_neg  median_pos  skew
+pregnancies              2.00        4.00  0.90
+glucose                107.00      140.50  0.53
+blood_pressure          70.00       74.00  0.12
+skin_thickness          27.00       32.00  0.69
+insulin                105.00      175.00  2.13
+bmi                     30.10       34.30  0.61
+diabetes_pedigree        0.34        0.45  1.92
+age                     27.00       36.00  1.14
+
+=== 3. BASELINE MODELS (default hyperparameters, seed 42) ===
+split         model  n_train  n_test  train_f1  accuracy  precision  recall  specificity    f1  roc_auc  pr_auc
+80/20 Random Forest      614     154       1.0     0.727      0.615   0.593        0.800 0.604    0.803   0.674
+80/20       XGBoost      614     154       1.0     0.734      0.623   0.611        0.800 0.617    0.809   0.673
+70/30 Random Forest      537     231       1.0     0.740      0.652   0.556        0.840 0.600    0.820   0.696
+70/30       XGBoost      537     231       1.0     0.727      0.629   0.543        0.827 0.583    0.799   0.641
+
+--- Split-size stability check (30 random stratified splits each) ---
+                        f1        roc_auc        accuracy       
+                      mean    std    mean    std     mean    std
+model         split                                             
+Random Forest 70/30  0.635  0.039   0.827  0.021    0.762  0.024
+              80/20  0.631  0.043   0.826  0.028    0.757  0.026
+XGBoost       70/30  0.610  0.034   0.793  0.021    0.736  0.024
+              80/20  0.607  0.044   0.789  0.030    0.732  0.026
+  saved figures/06_split_size_stability.png
+
+=== 4. TUNING (RandomizedSearchCV, 30 candidates x 5 folds, scoring = F1) ===
+  Random Forest 80/20: CV F1 0.687 ± 0.029 | test F1 0.656 (baseline 0.604)
+  XGBoost       80/20: CV F1 0.688 ± 0.025 | test F1 0.645 (baseline 0.617)
+  Random Forest 70/30: CV F1 0.663 ± 0.063 | test F1 0.674 (baseline 0.600)
+  XGBoost       70/30: CV F1 0.659 ± 0.059 | test F1 0.625 (baseline 0.583)
+
+Tuned results (test set, threshold 0.5):
+split         model  cv_f1_mean  cv_f1_std  baseline_test_f1  accuracy  precision  recall  specificity    f1  roc_auc  pr_auc
+80/20 Random Forest       0.687      0.029             0.604     0.721      0.577   0.759        0.700 0.656    0.814   0.695
+80/20       XGBoost       0.688      0.025             0.617     0.714      0.571   0.741        0.700 0.645    0.813   0.698
+70/30 Random Forest       0.663      0.063             0.600     0.740      0.602   0.765        0.727 0.674    0.836   0.727
+70/30       XGBoost       0.659      0.059             0.583     0.714      0.579   0.679        0.733 0.625    0.822   0.713
+
+Best hyperparameters:
+  Random Forest | 80/20: {'class_weight': 'balanced', 'max_depth': 10, 'max_features': 'log2', 'min_samples_leaf': 8, 'min_samples_split': 13, 'n_estimators': 300}
+  XGBoost | 80/20: {'colsample_bytree': 0.537, 'gamma': 1.7923, 'learning_rate': 0.0148, 'max_depth': 2, 'min_child_weight': 8, 'n_estimators': 367, 'reg_lambda': 0.459, 'scale_pos_weight': 1.87, 'subsample': 0.7244}
+  Random Forest | 70/30: {'class_weight': 'balanced', 'max_depth': 14, 'max_features': 'log2', 'min_samples_leaf': 10, 'min_samples_split': 5, 'n_estimators': 300}
+  XGBoost | 70/30: {'colsample_bytree': 0.6873, 'gamma': 4.7536, 'learning_rate': 0.1206, 'max_depth': 6, 'min_child_weight': 5, 'n_estimators': 202, 'reg_lambda': 0.7792, 'scale_pos_weight': 1.87, 'subsample': 0.6232}
+  saved figures/07_confusion_matrices.png
+  saved figures/08_roc_curves.png
+
+Model comparison (averaged over both splits):
+               cv_f1_mean     f1  roc_auc  recall  pr_auc  score
+model                                                           
+Random Forest       0.675  0.665    0.825   0.762   0.711  1.340
+XGBoost             0.673  0.635    0.818   0.710   0.706  1.308
+
+>>> Recommended model: Random Forest
+  saved figures/09_feature_importance.png
+
+Done. Figures in figures/, tables in outputs/, cleaned data in data/.

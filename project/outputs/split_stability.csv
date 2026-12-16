@@ -1,0 +1,7 @@
+,,f1,f1,roc_auc,roc_auc,accuracy,accuracy
+,,mean,std,mean,std,mean,std
+model,split,,,,,,
+Random Forest,70/30,0.635,0.039,0.827,0.021,0.762,0.024
+Random Forest,80/20,0.631,0.043,0.826,0.028,0.757,0.026
+XGBoost,70/30,0.61,0.034,0.793,0.021,0.736,0.024
+XGBoost,80/20,0.607,0.044,0.789,0.03,0.732,0.026
