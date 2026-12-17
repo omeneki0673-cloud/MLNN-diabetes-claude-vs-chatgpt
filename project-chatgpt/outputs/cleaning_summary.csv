@@ -1,0 +1,10 @@
+,Missing before conversion,Missing after conversion/zero handling,Zero values re-coded as missing
+Age,0,0,0
+BMI,0,31,10
+Blood Pressure,17,54,33
+Diabetes_Pedigree_Func,0,0,0
+Insulin (mu U/ml),47,416,369
+Outcome / Target,0,0,0
+Pregnancies,0,25,0
+SKIN_THICKNESS,0,230,230
+glucose_level (mg/dL),15,39,5
